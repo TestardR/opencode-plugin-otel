@@ -14,7 +14,6 @@ import type {
   EventPermissionUpdated,
   EventPermissionReplied,
   EventSessionDiff,
-  EventCommandExecuted,
 } from "@opencode-ai/sdk"
 import { LEVELS, type Level, type HandlerContext } from "./types.ts"
 import { loadConfig, resolveHelperPath, resolveLogLevel } from "./config.ts"
@@ -23,7 +22,7 @@ import { setupOtel, createInstruments } from "./otel.ts"
 import { handleSessionCreated, handleSessionIdle, handleSessionError, handleSessionStatus } from "./handlers/session.ts"
 import { handleMessageUpdated, handleMessagePartUpdated, startMessageSpan } from "./handlers/message.ts"
 import { handlePermissionUpdated, handlePermissionReplied } from "./handlers/permission.ts"
-import { handleSessionDiff, handleCommandExecuted } from "./handlers/activity.ts"
+import { handleSessionDiff } from "./handlers/activity.ts"
 
 const PLUGIN_VERSION: string = (pkg as { version?: string }).version ?? "unknown"
 
@@ -226,9 +225,6 @@ export const OtelPlugin: Plugin = async ({ project, client, directory, worktree 
           break
         case "session.diff":
           handleSessionDiff(event as EventSessionDiff, ctx)
-          break
-        case "command.executed":
-          handleCommandExecuted(event as EventCommandExecuted, ctx)
           break
         case "permission.updated":
           handlePermissionUpdated(event as EventPermissionUpdated, ctx)
